@@ -1,0 +1,1 @@
+ALTER TABLE public.proposals ADD COLUMN invoice_number text, ADD COLUMN invoice_pdf_url text, ADD COLUMN invoice_xml_url text, ADD COLUMN invoice_issued_at timestamptz;

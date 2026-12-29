@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796239923667,
+      "tag": "0000_claumaq_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796404376447,
+      "tag": "0001_equipment_photos_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796407993027,
+      "tag": "0002_create_banners",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796811481426,
+      "tag": "0003_banners_read_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796912051324,
+      "tag": "0004_proposal_invoice",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796912071527,
+      "tag": "0005_invoices_storage_policies",
+      "breakpoints": true
+    }
+  ]
+}

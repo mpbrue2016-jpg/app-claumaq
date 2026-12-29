@@ -1,0 +1,3 @@
+CREATE POLICY "Staff read invoices" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'invoices' AND (SELECT public.is_staff((SELECT auth.uid()))));
+CREATE POLICY "Staff upload invoices" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'invoices' AND (SELECT public.is_staff((SELECT auth.uid()))));
+CREATE POLICY "Staff delete invoices" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'invoices' AND (SELECT public.is_staff((SELECT auth.uid()))));

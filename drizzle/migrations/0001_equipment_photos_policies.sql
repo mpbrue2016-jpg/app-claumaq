@@ -1,0 +1,3 @@
+CREATE POLICY "Staff upload equipment photos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'equipment-photos' AND (SELECT public.is_staff((SELECT auth.uid()))));
+CREATE POLICY "Staff read equipment photos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'equipment-photos' AND (SELECT public.is_staff((SELECT auth.uid()))));
+CREATE POLICY "Staff delete equipment photos" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'equipment-photos' AND (SELECT public.is_staff((SELECT auth.uid()))));

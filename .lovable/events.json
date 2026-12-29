@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.equipment_created": {
+      "event_schema_version": 1,
+      "description": "Staff saved a new equipment in the panel catalog form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "has_photo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "has_photo",
+          "category"
+        ],
+        "type": "object"
+      }
+    },
+    "project.equipment_photo_replaced": {
+      "event_schema_version": 1,
+      "description": "An uploaded photo replaced an existing equipment photo in the form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.equipment_photo_uploaded": {
+      "event_schema_version": 1,
+      "description": "An equipment photo finished uploading in the equipment form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "replaced": {
+            "type": "boolean"
+          },
+          "size_kb": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "replaced",
+          "size_kb"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}
