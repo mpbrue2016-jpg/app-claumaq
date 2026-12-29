@@ -9,7 +9,11 @@ export const activeBannersQuery = () =>
   queryOptions({
     queryKey: ["banners", "active"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("banners").select("*").eq("active", true).order("position");
+      const { data, error } = await supabase
+        .from("banners")
+        .select("*")
+        .eq("active", true)
+        .order("position");
       if (error) throw error;
       return data;
     },
@@ -31,9 +35,13 @@ export async function uploadBannerImage(file: File): Promise<string> {
   if (file.size > 5 * 1024 * 1024) throw new Error("A imagem deve ter até 5 MB.");
   const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
   const path = `banners/${crypto.randomUUID()}.${ext}`;
-  const up = await supabase.storage.from("equipment-photos").upload(path, file, { contentType: file.type });
+  const up = await supabase.storage
+    .from("equipment-photos")
+    .upload(path, file, { contentType: file.type });
   if (up.error) throw new Error("Não foi possível enviar a imagem.");
-  const { data, error } = await supabase.storage.from("equipment-photos").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+  const { data, error } = await supabase.storage
+    .from("equipment-photos")
+    .createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
   if (error || !data) throw new Error("Não foi possível gerar o link da imagem.");
   return data.signedUrl;
 }

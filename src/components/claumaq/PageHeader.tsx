@@ -1,4 +1,12 @@
-export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: React.ReactNode }) {
+export function PageHeader({
+  title,
+  subtitle,
+  actions,
+}: {
+  title: string;
+  subtitle?: string;
+  actions?: React.ReactNode;
+}) {
   return (
     <div className="no-print flex flex-col gap-3 border-b border-border bg-card px-6 py-6 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">

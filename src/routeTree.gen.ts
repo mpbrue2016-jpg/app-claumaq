@@ -22,6 +22,7 @@ import { Route as AuthenticatedPainelCategoriasRouteImport } from './routes/_aut
 import { Route as AuthenticatedPainelEquipamentosRouteImport } from './routes/_authenticated/painel.equipamentos'
 import { Route as AuthenticatedPainelGestaoRouteImport } from './routes/_authenticated/painel.gestao'
 import { Route as AuthenticatedPainelVendedoresRouteImport } from './routes/_authenticated/painel.vendedores'
+import { Route as ApiMockSupabaseSplatRouteImport } from './routes/api.mock-supabase.$'
 import { Route as AuthenticatedPainelPropostasIndexRouteImport } from './routes/_authenticated/painel.propostas.index'
 import { Route as AuthenticatedPainelPropostasIdRouteImport } from './routes/_authenticated/painel.propostas.$id'
 import { Route as AuthenticatedPainelPropostasNovaRouteImport } from './routes/_authenticated/painel.propostas.nova'
@@ -96,6 +97,11 @@ const AuthenticatedPainelVendedoresRoute =
     path: '/vendedores',
     getParentRoute: () => AuthenticatedPainelRoute,
   } as any)
+const ApiMockSupabaseSplatRoute = ApiMockSupabaseSplatRouteImport.update({
+  id: '/api/mock-supabase/$',
+  path: '/api/mock-supabase/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedPainelPropostasIndexRoute =
   AuthenticatedPainelPropostasIndexRouteImport.update({
     id: '/propostas/',
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/painel/equipamentos': typeof AuthenticatedPainelEquipamentosRoute
   '/painel/gestao': typeof AuthenticatedPainelGestaoRoute
   '/painel/vendedores': typeof AuthenticatedPainelVendedoresRoute
+  '/api/mock-supabase/$': typeof ApiMockSupabaseSplatRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/painel/propostas/$id': typeof AuthenticatedPainelPropostasIdRoute
   '/painel/propostas/nova': typeof AuthenticatedPainelPropostasNovaRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/painel/equipamentos': typeof AuthenticatedPainelEquipamentosRoute
   '/painel/gestao': typeof AuthenticatedPainelGestaoRoute
   '/painel/vendedores': typeof AuthenticatedPainelVendedoresRoute
+  '/api/mock-supabase/$': typeof ApiMockSupabaseSplatRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/painel/propostas/$id': typeof AuthenticatedPainelPropostasIdRoute
   '/painel/propostas/nova': typeof AuthenticatedPainelPropostasNovaRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/_authenticated/painel/equipamentos': typeof AuthenticatedPainelEquipamentosRoute
   '/_authenticated/painel/gestao': typeof AuthenticatedPainelGestaoRoute
   '/_authenticated/painel/vendedores': typeof AuthenticatedPainelVendedoresRoute
+  '/api/mock-supabase/$': typeof ApiMockSupabaseSplatRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/_authenticated/painel/propostas/$id': typeof AuthenticatedPainelPropostasIdRoute
   '/_authenticated/painel/propostas/nova': typeof AuthenticatedPainelPropostasNovaRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/painel/equipamentos'
     | '/painel/gestao'
     | '/painel/vendedores'
+    | '/api/mock-supabase/$'
     | '/painel/'
     | '/painel/propostas/$id'
     | '/painel/propostas/nova'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/painel/equipamentos'
     | '/painel/gestao'
     | '/painel/vendedores'
+    | '/api/mock-supabase/$'
     | '/painel'
     | '/painel/propostas/$id'
     | '/painel/propostas/nova'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/_authenticated/painel/equipamentos'
     | '/_authenticated/painel/gestao'
     | '/_authenticated/painel/vendedores'
+    | '/api/mock-supabase/$'
     | '/_authenticated/painel/'
     | '/_authenticated/painel/propostas/$id'
     | '/_authenticated/painel/propostas/nova'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   PrimeiroAcessoRoute: typeof PrimeiroAcessoRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   EquipamentoSkuRoute: typeof EquipamentoSkuRoute
+  ApiMockSupabaseSplatRoute: typeof ApiMockSupabaseSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -323,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPainelVendedoresRouteImport
       parentRoute: typeof AuthenticatedPainelRoute
     }
+    '/api/mock-supabase/$': {
+      id: '/api/mock-supabase/$'
+      path: '/api/mock-supabase/$'
+      fullPath: '/api/mock-supabase/$'
+      preLoaderRoute: typeof ApiMockSupabaseSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/painel/propostas/': {
       id: '/_authenticated/painel/propostas/'
       path: '/propostas'
@@ -393,6 +413,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrimeiroAcessoRoute: PrimeiroAcessoRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   EquipamentoSkuRoute: EquipamentoSkuRoute,
+  ApiMockSupabaseSplatRoute: ApiMockSupabaseSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

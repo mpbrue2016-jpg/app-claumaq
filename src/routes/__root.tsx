@@ -84,10 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "CLAUMAQ Equipamentos — Loja Virtual de Gastronomia" },
-      { name: "description", content: "Equipamentos novos e usados revisados para cozinhas profissionais, com proposta direta pelo WhatsApp." },
+      {
+        name: "description",
+        content:
+          "Equipamentos novos e usados revisados para cozinhas profissionais, com proposta direta pelo WhatsApp.",
+      },
       { name: "author", content: "CLAUMAQ Equipamentos" },
       { property: "og:title", content: "CLAUMAQ Equipamentos" },
-      { property: "og:description", content: "Equipamentos para gastronomia com proposta direta pelo WhatsApp." },
+      {
+        property: "og:description",
+        content: "Equipamentos para gastronomia com proposta direta pelo WhatsApp.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

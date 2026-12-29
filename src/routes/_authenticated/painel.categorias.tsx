@@ -20,9 +20,15 @@ export const Route = createFileRoute("/_authenticated/painel/categorias")({
   head: () => ({
     meta: [
       { title: "Categorias de Equipamentos — CLAUMAQ" },
-      { name: "description", content: "Crie, renomeie e exclua as categorias exibidas na loja virtual CLAUMAQ." },
+      {
+        name: "description",
+        content: "Crie, renomeie e exclua as categorias exibidas na loja virtual CLAUMAQ.",
+      },
       { property: "og:title", content: "Categorias de Equipamentos — CLAUMAQ" },
-      { property: "og:description", content: "Área restrita para gestão das categorias do catálogo." },
+      {
+        property: "og:description",
+        content: "Área restrita para gestão das categorias do catálogo.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -71,7 +77,9 @@ function CategoriesPage() {
   async function onDelete(c: EquipmentCategory) {
     const used = countInUse(c.name, equipments);
     if (used > 0) {
-      toast.error(`Existem ${used} equipamento(s) em "${c.name}". Mude a categoria deles antes de excluir.`);
+      toast.error(
+        `Existem ${used} equipamento(s) em "${c.name}". Mude a categoria deles antes de excluir.`,
+      );
       return;
     }
     if (!confirm(`Excluir a categoria "${c.name}"?`)) return;
@@ -88,7 +96,10 @@ function CategoriesPage() {
         subtitle="As categorias aparecem nos filtros da loja virtual e no cadastro de equipamentos"
       />
       <div className="grid gap-6 p-6 xl:grid-cols-[420px_minmax(0,1fr)]">
-        <form onSubmit={onCreate} className="grid h-fit gap-3 rounded-lg border border-border bg-card p-5">
+        <form
+          onSubmit={onCreate}
+          className="grid h-fit gap-3 rounded-lg border border-border bg-card p-5"
+        >
           <p className="font-serif text-lg font-bold text-primary">Nova categoria</p>
           <Input
             value={newName}
@@ -101,7 +112,8 @@ function CategoriesPage() {
             <Plus /> Criar categoria
           </Button>
           <p className="text-xs text-muted-foreground">
-            Pode ser criada por gestor e por vendedor. O nome fica sem espaços sobrando e com no máximo 40 caracteres.
+            Pode ser criada por gestor e por vendedor. O nome fica sem espaços sobrando e com no
+            máximo 40 caracteres.
           </p>
         </form>
 
@@ -130,10 +142,20 @@ function CategoriesPage() {
                             aria-label={`Novo nome de ${c.name}`}
                             className="h-8 max-w-64"
                           />
-                          <Button size="icon" variant="ghost" onClick={() => onRename(c)} aria-label="Salvar nome">
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => onRename(c)}
+                            aria-label="Salvar nome"
+                          >
                             <Check />
                           </Button>
-                          <Button size="icon" variant="ghost" onClick={() => setEditingId(null)} aria-label="Cancelar">
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => setEditingId(null)}
+                            aria-label="Cancelar"
+                          >
                             <X />
                           </Button>
                         </div>
@@ -156,7 +178,12 @@ function CategoriesPage() {
                       >
                         <Pencil />
                       </Button>
-                      <Button size="icon" variant="ghost" onClick={() => onDelete(c)} aria-label="Excluir">
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => onDelete(c)}
+                        aria-label="Excluir"
+                      >
                         <Trash2 />
                       </Button>
                     </td>

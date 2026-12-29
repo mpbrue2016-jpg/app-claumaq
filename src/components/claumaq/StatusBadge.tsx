@@ -10,7 +10,11 @@ const tone = {
 };
 
 export function Badge({ t, children }: { t: keyof typeof tone; children: React.ReactNode }) {
-  return <span className={`inline-flex rounded px-2 py-0.5 text-xs font-bold ${tone[t]}`}>{children}</span>;
+  return (
+    <span className={`inline-flex rounded px-2 py-0.5 text-xs font-bold ${tone[t]}`}>
+      {children}
+    </span>
+  );
 }
 
 export function proposalStatus(p: Proposal): { label: string; t: keyof typeof tone; key: string } {
@@ -20,9 +24,15 @@ export function proposalStatus(p: Proposal): { label: string; t: keyof typeof to
       ? { label: "Proposta Vencida", t: "red", key: "vencida" }
       : { label: "Aguardando Aprovação", t: "gold", key: "pendente" };
   const stage = ORDER_STAGES.find((s) => s.value === p.order_stage);
-  if (p.order_stage === "entregue" || p.order_stage === "concluido") return { label: stage?.label ?? "Entregue", t: "green", key: "entregue" };
-  if (p.order_stage === "transporte") return { label: "Em Transporte", t: "navy", key: "transporte" };
-  return { label: p.inst1_paid_at ? "50% Inicial Pago" : stage?.label ?? "Pedido Aprovado", t: "navy", key: "aprovado" };
+  if (p.order_stage === "entregue" || p.order_stage === "concluido")
+    return { label: stage?.label ?? "Entregue", t: "green", key: "entregue" };
+  if (p.order_stage === "transporte")
+    return { label: "Em Transporte", t: "navy", key: "transporte" };
+  return {
+    label: p.inst1_paid_at ? "50% Inicial Pago" : (stage?.label ?? "Pedido Aprovado"),
+    t: "navy",
+    key: "aprovado",
+  };
 }
 
 export function ProposalStatusBadge({ p }: { p: Proposal }) {

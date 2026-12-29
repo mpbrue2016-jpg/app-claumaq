@@ -37,13 +37,18 @@ function ResetPage() {
   }
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
-      <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-6">
+      <form
+        onSubmit={onSubmit}
+        className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-6"
+      >
         <h1 className="text-2xl font-bold text-primary">Nova senha</h1>
         <div className="space-y-1.5">
           <Label htmlFor="password">Nova senha</Label>
           <Input id="password" name="password" type="password" required minLength={8} />
         </div>
-        <Button type="submit" disabled={loading} className="w-full">Salvar senha</Button>
+        <Button type="submit" disabled={loading} className="w-full">
+          Salvar senha
+        </Button>
       </form>
     </div>
   );

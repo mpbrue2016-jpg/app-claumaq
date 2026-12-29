@@ -13,10 +13,15 @@ export const getTeamMembers = createServerFn({ method: "GET" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [profilesResult, rolesResult] = await Promise.all([
-      supabaseAdmin.from("profiles").select("id,full_name,email,created_at").order("created_at", { ascending: false }).limit(200),
+      supabaseAdmin
+        .from("profiles")
+        .select("id,full_name,email,created_at")
+        .order("created_at", { ascending: false })
+        .limit(200),
       supabaseAdmin.from("user_roles").select("user_id,role").limit(1000),
     ]);
-    if (profilesResult.error || rolesResult.error) throw new Error("Não foi possível carregar a equipe.");
+    if (profilesResult.error || rolesResult.error)
+      throw new Error("Não foi possível carregar a equipe.");
 
     const roles = new Map<string, TeamRole>();
     for (const row of rolesResult.data ?? []) roles.set(row.user_id, row.role);
@@ -50,10 +55,14 @@ export const createSellerAccount = createServerFn({ method: "POST" })
 
     if (error || !created.user) {
       if (error?.code === "email_exists" || error?.message.toLowerCase().includes("already")) {
-        throw new Error("Este e-mail já está cadastrado. Use outro e-mail ou recupere o acesso existente.");
+        throw new Error(
+          "Este e-mail já está cadastrado. Use outro e-mail ou recupere o acesso existente.",
+        );
       }
       if (error?.code === "weak_password") {
-        throw new Error("A senha foi considerada fraca. Combine letras maiúsculas e minúsculas, números e símbolos sem usar nomes ou sequências previsíveis.");
+        throw new Error(
+          "A senha foi considerada fraca. Combine letras maiúsculas e minúsculas, números e símbolos sem usar nomes ou sequências previsíveis.",
+        );
       }
       console.error("Seller account creation failed", { code: error?.code, status: error?.status });
       throw new Error("Não foi possível cadastrar o vendedor. Revise os dados e tente novamente.");

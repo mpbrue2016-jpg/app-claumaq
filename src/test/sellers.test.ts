@@ -15,6 +15,8 @@ describe("Seller management", () => {
   });
 
   it("requires a valid email and a seller name", () => {
-    expect(sellerInputSchema.safeParse({ name: "M", email: "invalido", password: "12345678" }).success).toBe(false);
+    expect(
+      sellerInputSchema.safeParse({ name: "M", email: "invalido", password: "12345678" }).success,
+    ).toBe(false);
   });
 });
