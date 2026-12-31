@@ -94,8 +94,10 @@ function EquipmentPage() {
             </div>
             <h1 className="mt-3 text-3xl font-bold text-primary md:text-4xl">{e.name}</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Marca: {e.brand} • Modelo: {e.model} • Estoque disponível: {e.stock} unidade
-              {e.stock === 1 ? "" : "s"}
+              Marca: {e.brand} • Modelo: {e.model} •{" "}
+              {e.stock > 0
+                ? `Estoque disponível: ${e.stock} unidade${e.stock === 1 ? "" : "s"}`
+                : "Disponibilidade sob consulta"}
             </p>
             <div className="mt-6 rounded-lg border border-border bg-card p-5">
               <p className="font-serif text-lg font-bold text-primary">

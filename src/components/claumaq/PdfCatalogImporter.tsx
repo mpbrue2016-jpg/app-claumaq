@@ -15,6 +15,7 @@ import {
   ATTACHED_REFRIRANGEL_CATALOG,
   ATTACHED_RHINO_CATALOG,
   ATTACHED_SUPRITECS_CATALOG,
+  ATTACHED_FRILUX_CATALOG,
   ATTACHED_UPX_CATALOG,
   type CatalogPdfExtractionResult,
   type CatalogPdfProduct,
@@ -22,9 +23,12 @@ import {
 import { REFRIRANGEL_CATALOG_PRODUCTS } from "@/lib/refrirangel-catalog-seed";
 import { RHINO_CATALOG_PRODUCTS } from "@/lib/rhino-catalog-seed";
 import { SUPRITECS_CATALOG_PRODUCTS } from "@/lib/supritecs-catalog-seed";
+import { FRILUX_CATALOG_PRODUCTS } from "@/lib/frilux-catalog-seed";
 import { UPX_CATALOG_PRODUCTS } from "@/lib/upx-catalog-seed";
 import { extractCatalogPdfFn } from "@/lib/catalog-pdf.functions";
 import { addCategory, normalizeCategoryName } from "@/lib/categories";
+import { draftFromImage, draftsFromPdf, type LocalDraft } from "@/lib/catalog-local";
+import { uploadEquipmentPhoto } from "@/lib/equipment-photos";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -44,6 +48,8 @@ import { Textarea } from "@/components/ui/textarea";
 type DraftRow = CatalogPdfProduct & {
   _rowId: string;
   selected: boolean;
+  photo?: File | null;
+  preview?: string;
 };
 
 interface PdfCatalogImporterProps {
@@ -79,6 +85,7 @@ export function PdfCatalogImporter({
   const [catalogTitle, setCatalogTitle] = useState("");
   const [rows, setRows] = useState<DraftRow[]>([]);
   const [autoCreateCategories, setAutoCreateCategories] = useState(true);
+  const [useAi, setUseAi] = useState(false);
 
   const siteCategorySet = useMemo(
     () => new Set(siteCategories.map((c) => normalizeCategoryName(c).toLowerCase())),
@@ -125,31 +132,56 @@ export function PdfCatalogImporter({
     toast.success(`${res.products.length} equipamento(s) extraído(s) do catálogo PDF`);
   }
 
-  async function handleFileUpload(file: File | undefined) {
-    if (!file) return;
-    if (file.type && file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Selecione um arquivo no formato PDF.");
+  async function handleFileUpload(files: File[]) {
+    const first = files[0];
+    if (!first) return;
+    const isPdf = (f: File) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    const isImage = (f: File) => /^image\/(jpeg|png|webp)$/.test(f.type);
+    if (!files.every((f) => isPdf(f) || isImage(f))) {
+      toast.error("Envie PDF, JPG, PNG ou WEBP.");
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
-      toast.error("O arquivo PDF deve ter no máximo 15 MB.");
+    const limit = useAi ? 15 : 50;
+    if (files.some((f) => f.size > (isPdf(f) ? limit : 5) * 1024 * 1024)) {
+      toast.error(`Limite por arquivo: PDF até ${limit} MB, imagem até 5 MB.`);
       return;
     }
 
     setErrorMsg(null);
     setAnalyzing(true);
     try {
-      const pdfBase64 = await fileToBase64(file);
-      const res = await extractCatalogPdfFn({
-        data: {
-          pdfBase64,
-          fileName: file.name,
-          siteCategories,
-        },
-      });
-      loadResult(res);
+      if (useAi && files.length === 1 && isPdf(first)) {
+        const pdfBase64 = await fileToBase64(first);
+        const res = await extractCatalogPdfFn({
+          data: { pdfBase64, fileName: first.name, siteCategories },
+        });
+        loadResult(res);
+        return;
+      }
+      const drafts: LocalDraft[] = [];
+      for (const file of files) {
+        if (isImage(file)) {
+          drafts.push(draftFromImage(file, siteCategories));
+          continue;
+        }
+        const res = await draftsFromPdf(file, siteCategories);
+        drafts.push(...res.drafts);
+        if (res.totalPages > res.drafts.length) {
+          toast.warning(`Foram lidas ${res.drafts.length} de ${res.totalPages} páginas.`);
+        }
+      }
+      setCatalogTitle(files.length === 1 ? first.name : `${files.length} arquivos`);
+      setRows(
+        drafts.map((d, idx) => ({
+          ...d,
+          preview: d.photo ? URL.createObjectURL(d.photo) : "",
+          _rowId: `${d.sku}-${idx}`,
+          selected: !existingSkus.has(d.sku.toUpperCase()),
+        })),
+      );
+      toast.success(`${drafts.length} item(ns) lido(s). Revise antes de cadastrar.`);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Erro ao processar o arquivo PDF.";
+      const message = err instanceof Error ? err.message : "Erro ao processar o arquivo.";
       setErrorMsg(message);
       toast.error(message);
     } finally {
@@ -162,7 +194,8 @@ export function PdfCatalogImporter({
       | typeof ATTACHED_RHINO_CATALOG
       | typeof ATTACHED_REFRIRANGEL_CATALOG
       | typeof ATTACHED_SUPRITECS_CATALOG
-      | typeof ATTACHED_UPX_CATALOG,
+      | typeof ATTACHED_UPX_CATALOG
+      | typeof ATTACHED_FRILUX_CATALOG,
     items: ReadonlyArray<CatalogPdfProduct & { tag?: string | null }>,
   ) {
     setErrorMsg(null);
@@ -255,6 +288,11 @@ export function PdfCatalogImporter({
       return;
     }
 
+    if (selectedRows.some((r) => !r.name.trim() || !r.category)) {
+      toast.error("Preencha o nome e a categoria de todos os itens selecionados.");
+      return;
+    }
+
     setImporting(true);
     setErrorMsg(null);
     try {
@@ -272,7 +310,16 @@ export function PdfCatalogImporter({
           skippedDuplicate += 1;
           continue;
         }
-        const category = normalizeCategoryName(item.category) || siteCategories[0] || "Preparação";
+        const category = normalizeCategoryName(item.category);
+        let imageUrl = item.image_url || null;
+        if (item.photo) {
+          try {
+            imageUrl = await uploadEquipmentPhoto(item.photo);
+          } catch {
+            failed += 1;
+            continue;
+          }
+        }
         const { error } = await supabase.from("equipments").insert({
           sku,
           name: item.name.trim().slice(0, 150),
@@ -284,8 +331,11 @@ export function PdfCatalogImporter({
           dimensions: item.dimensions.trim().slice(0, 80),
           spec: item.spec.trim().slice(0, 150),
           warranty: item.warranty.trim().slice(0, 60) || null,
-          stock: Math.max(0, Math.min(9999, Math.round(item.stock || 1))),
-          image_url: item.image_url || null,
+          stock: Math.max(
+            0,
+            Math.min(9999, Math.round(Number.isFinite(item.stock) ? item.stock : 1)),
+          ),
+          image_url: imageUrl,
           description: item.description.trim().slice(0, 2000),
         });
         if (error) {
@@ -337,30 +387,36 @@ export function PdfCatalogImporter({
           </DialogTitle>
           <DialogDescription>
             Envie um catálogo em PDF ou utilize os catálogos anexos (Rhino Brasil, RefriRangel,
-            Supritecs e UPX Solution) para extrair automaticamente nomes, SKUs, especificações,
-            descrições técnicas e vincular às categorias do site.
+            Supritecs, UPX Solution e Frilux) para extrair automaticamente nomes, SKUs,
+            especificações, descrições técnicas e vincular às categorias do site.
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4 rounded-lg border border-border bg-muted/40 p-4 md:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="pdf-catalog-upload" className="font-bold text-primary">
-              Enviar arquivo PDF de catálogo
+              Enviar catálogo em PDF ou fotos de produtos
             </Label>
             <Input
               id="pdf-catalog-upload"
               type="file"
-              accept="application/pdf"
+              multiple
+              accept="application/pdf,image/jpeg,image/png,image/webp"
               disabled={analyzing || importing}
               onChange={(e) => {
-                const f = e.target.files?.[0];
+                const files = Array.from(e.target.files ?? []);
                 e.target.value = "";
-                void handleFileUpload(f);
+                void handleFileUpload(files);
               }}
             />
             <p className="text-xs text-muted-foreground">
-              Formato PDF até 15 MB. Os produtos extraídos podem ser revisados antes de salvar.
+              Cada página do PDF vira um item, com texto e imagem. PDF escaneado ou foto: digite o
+              nome e a descrição.
             </p>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
+              <Checkbox checked={useAi} onCheckedChange={(v) => setUseAi(Boolean(v))} />
+              Extrair PDF com IA (precisa da chave GEMINI_API_KEY no servidor)
+            </label>
           </div>
 
           <div className="space-y-3">
@@ -538,6 +594,28 @@ export function PdfCatalogImporter({
                 </a>
               </div>
             </div>
+            <div className="flex flex-col justify-between gap-2 rounded-md border border-border bg-card p-3">
+              <div>
+                <p className="flex items-center gap-1.5 text-sm font-bold text-primary">
+                  <FileText className="size-4 text-gold-deep" /> {ATTACHED_FRILUX_CATALOG.label}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Expositores, cervejeiras, conservadores, minicâmaras, balcões, vitrines e buffets.
+                </p>
+              </div>
+              <div className="pt-1">
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() =>
+                    handleLoadAttachedCatalog(ATTACHED_FRILUX_CATALOG, FRILUX_CATALOG_PRODUCTS)
+                  }
+                  disabled={analyzing || importing}
+                >
+                  <Sparkles className="size-4" /> Carregar itens
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -605,7 +683,25 @@ export function PdfCatalogImporter({
                   produto direto no formulário.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Aplicar categoria aos selecionados"
+                  value=""
+                  onChange={(e) => {
+                    const category = e.target.value;
+                    setRows((prev) => prev.map((r) => (r.selected ? { ...r, category } : r)));
+                  }}
+                  className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+                >
+                  <option value="" disabled>
+                    Categoria para os selecionados
+                  </option>
+                  {selectableCategoryOptions.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
                 <Button
                   type="button"
                   size="sm"
@@ -649,9 +745,9 @@ export function PdfCatalogImporter({
                           onCheckedChange={(v) => updateRow(item._rowId, { selected: Boolean(v) })}
                           aria-label={`Selecionar ${item.name}`}
                         />
-                        {item.image_url && (
+                        {(item.preview || item.image_url) && (
                           <img
-                            src={item.image_url}
+                            src={item.preview || item.image_url || ""}
                             alt={item.name}
                             className="size-10 shrink-0 rounded border border-border bg-white object-contain p-0.5"
                             loading="lazy"
@@ -676,9 +772,16 @@ export function PdfCatalogImporter({
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => {
-                          onApplyToForm(item);
-                          setOpen(false);
+                        onClick={async () => {
+                          try {
+                            const image_url = item.photo
+                              ? await uploadEquipmentPhoto(item.photo)
+                              : item.image_url;
+                            onApplyToForm({ ...item, image_url });
+                            setOpen(false);
+                          } catch {
+                            toast.error("Não foi possível enviar a foto.");
+                          }
                         }}
                       >
                         Preencher no formulário
@@ -713,6 +816,7 @@ export function PdfCatalogImporter({
                           onChange={(e) => updateRow(item._rowId, { category: e.target.value })}
                           className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                         >
+                          <option value="">Escolha a categoria</option>
                           {selectableCategoryOptions.map((cat) => (
                             <option key={cat} value={cat}>
                               {cat}

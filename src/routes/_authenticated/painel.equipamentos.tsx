@@ -10,6 +10,7 @@ import { allEquipmentsQuery } from "@/lib/panel";
 import { addCategory, categoriesQuery, normalizeCategoryName } from "@/lib/categories";
 import type { CatalogPdfProduct } from "@/lib/catalog-pdf";
 import type { Equipment } from "@/lib/equipments";
+import { uploadEquipmentPhoto } from "@/lib/equipment-photos";
 import { isUuid } from "@/lib/rhino-catalog-sync";
 import { supabase } from "@/integrations/supabase/client";
 import { CONDITIONS } from "@/lib/claumaq";
@@ -361,22 +362,16 @@ function PhotoField({ current }: { current: string }) {
     if (!file.type.startsWith("image/")) return void toast.error("Escolha um arquivo de imagem.");
     if (file.size > 5 * 1024 * 1024) return void toast.error("A foto deve ter até 5 MB.");
     setBusy(true);
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const path = `${crypto.randomUUID()}.${ext}`;
-    const up = await supabase.storage
-      .from("equipment-photos")
-      .upload(path, file, { contentType: file.type });
-    if (up.error) {
+    let signedUrl: string;
+    try {
+      signedUrl = await uploadEquipmentPhoto(file);
+    } catch (err) {
+      return void toast.error(err instanceof Error ? err.message : "Não foi possível enviar.");
+    } finally {
       setBusy(false);
-      return void toast.error("Não foi possível enviar a foto.");
     }
-    const { data, error } = await supabase.storage
-      .from("equipment-photos")
-      .createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
-    setBusy(false);
-    if (error || !data) return void toast.error("Não foi possível gerar o link da foto.");
     const replaced = !!url;
-    setUrl(data.signedUrl);
+    setUrl(signedUrl);
     toast.success("Foto enviada");
     window.__lovableEvents?.track?.("project.equipment_photo_uploaded", {
       replaced,

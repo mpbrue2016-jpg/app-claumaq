@@ -20,6 +20,11 @@ export const ATTACHED_SUPRITECS_CATALOG = {
   href: "/assets/aistudio/SUPRITECS_CAT_LOGO_2025__1__cd620a52.pdf",
 };
 
+export const ATTACHED_FRILUX_CATALOG = {
+  id: "frilux-2023" as const,
+  label: "Catálogo Frilux 2023",
+};
+
 export const ATTACHED_UPX_CATALOG = {
   id: "upx-2026" as const,
   label: "Catálogo Geral UPX Solution",
@@ -62,6 +67,7 @@ const CATEGORY_ALIASES: ReadonlyArray<{ keywords: string[]; target: string }> = 
   {
     keywords: [
       "panificacao",
+      "amassadeira",
       "padaria",
       "masseira",
       "batedeira",
@@ -206,6 +212,14 @@ export function resolveSiteCategory(
   }
 
   return siteCategories[0] ?? "Preparação";
+}
+
+/** Suggests a site category from the product name; empty when nothing matches. */
+export function matchCategoryByKeywords(name: string, siteCategories: string[]): string {
+  const haystack = foldText(name);
+  const rule = CATEGORY_ALIASES.find((r) => r.keywords.some((kw) => haystack.includes(kw)));
+  if (!rule) return "";
+  return siteCategories.find((c) => foldText(c) === foldText(rule.target)) ?? rule.target;
 }
 
 function cleanSku(rawSku: string, fallbackIndex: number): string {
