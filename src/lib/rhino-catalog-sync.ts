@@ -4,10 +4,11 @@ import type { Equipment } from "@/lib/equipments";
 import { REFRIRANGEL_CATALOG_PRODUCTS } from "@/lib/refrirangel-catalog-seed";
 import { RHINO_CATALOG_PRODUCTS, RHINO_SITE_CATEGORIES } from "@/lib/rhino-catalog-seed";
 import { SUPRITECS_CATALOG_PRODUCTS } from "@/lib/supritecs-catalog-seed";
+import { COPAMETAL_CATALOG_PRODUCTS } from "@/lib/copametal-catalog-seed";
 import { FRILUX_CATALOG_PRODUCTS } from "@/lib/frilux-catalog-seed";
 import { UPX_CATALOG_PRODUCTS } from "@/lib/upx-catalog-seed";
 
-export const RHINO_SYNC_FLAG_KEY = "claumaq.catalog_seed_synced.v6";
+export const RHINO_SYNC_FLAG_KEY = "claumaq.catalog_seed_synced.v7";
 
 export const SEEDED_CATALOG_PRODUCTS = [
   ...RHINO_CATALOG_PRODUCTS,
@@ -15,6 +16,7 @@ export const SEEDED_CATALOG_PRODUCTS = [
   ...SUPRITECS_CATALOG_PRODUCTS,
   ...UPX_CATALOG_PRODUCTS,
   ...FRILUX_CATALOG_PRODUCTS,
+  ...COPAMETAL_CATALOG_PRODUCTS,
 ] as const;
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -15,6 +15,7 @@ import {
   ATTACHED_REFRIRANGEL_CATALOG,
   ATTACHED_RHINO_CATALOG,
   ATTACHED_SUPRITECS_CATALOG,
+  ATTACHED_COPAMETAL_CATALOG,
   ATTACHED_FRILUX_CATALOG,
   ATTACHED_UPX_CATALOG,
   type CatalogPdfExtractionResult,
@@ -23,6 +24,7 @@ import {
 import { REFRIRANGEL_CATALOG_PRODUCTS } from "@/lib/refrirangel-catalog-seed";
 import { RHINO_CATALOG_PRODUCTS } from "@/lib/rhino-catalog-seed";
 import { SUPRITECS_CATALOG_PRODUCTS } from "@/lib/supritecs-catalog-seed";
+import { COPAMETAL_CATALOG_PRODUCTS } from "@/lib/copametal-catalog-seed";
 import { FRILUX_CATALOG_PRODUCTS } from "@/lib/frilux-catalog-seed";
 import { UPX_CATALOG_PRODUCTS } from "@/lib/upx-catalog-seed";
 import { extractCatalogPdfFn } from "@/lib/catalog-pdf.functions";
@@ -195,7 +197,8 @@ export function PdfCatalogImporter({
       | typeof ATTACHED_REFRIRANGEL_CATALOG
       | typeof ATTACHED_SUPRITECS_CATALOG
       | typeof ATTACHED_UPX_CATALOG
-      | typeof ATTACHED_FRILUX_CATALOG,
+      | typeof ATTACHED_FRILUX_CATALOG
+      | typeof ATTACHED_COPAMETAL_CATALOG,
     items: ReadonlyArray<CatalogPdfProduct & { tag?: string | null }>,
   ) {
     setErrorMsg(null);
@@ -387,7 +390,7 @@ export function PdfCatalogImporter({
           </DialogTitle>
           <DialogDescription>
             Envie um catálogo em PDF ou utilize os catálogos anexos (Rhino Brasil, RefriRangel,
-            Supritecs, UPX Solution e Frilux) para extrair automaticamente nomes, SKUs,
+            Supritecs, UPX Solution, Frilux e Copa Metal) para extrair automaticamente nomes, SKUs,
             especificações, descrições técnicas e vincular às categorias do site.
           </DialogDescription>
         </DialogHeader>
@@ -609,6 +612,31 @@ export function PdfCatalogImporter({
                   size="sm"
                   onClick={() =>
                     handleLoadAttachedCatalog(ATTACHED_FRILUX_CATALOG, FRILUX_CATALOG_PRODUCTS)
+                  }
+                  disabled={analyzing || importing}
+                >
+                  <Sparkles className="size-4" /> Carregar itens
+                </Button>
+              </div>
+            </div>
+            <div className="flex flex-col justify-between gap-2 rounded-md border border-border bg-card p-3">
+              <div>
+                <p className="flex items-center gap-1.5 text-sm font-bold text-primary">
+                  <FileText className="size-4 text-gold-deep" /> {ATTACHED_COPAMETAL_CATALOG.label}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Panificação, chapeiras, fogões, fornos, engenhos de cana e multiprocessador.
+                </p>
+              </div>
+              <div className="pt-1">
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() =>
+                    handleLoadAttachedCatalog(
+                      ATTACHED_COPAMETAL_CATALOG,
+                      COPAMETAL_CATALOG_PRODUCTS,
+                    )
                   }
                   disabled={analyzing || importing}
                 >

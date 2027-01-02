@@ -20,3 +20,5 @@ Sem as variáveis abaixo o site roda em **modo demonstração** (nada é salvo).
 7. Entre em `/auth` com o e-mail e a senha do gestor.
 
 Depois de mudar o catálogo no código, gere o SQL de novo: `bun scripts/gerar-sql-supabase.ts`.
+
+Se o banco já foi instalado, rode só `atualizar_catalogo.sql` para acrescentar produtos novos.

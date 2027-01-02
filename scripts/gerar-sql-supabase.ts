@@ -98,4 +98,9 @@ writeFileSync(
   `-- Cole TUDO no SQL Editor de um projeto Supabase vazio e clique em Run (uma vez).\n-- Gerado por scripts/gerar-sql-supabase.ts\nbegin;\n\n${guard}\n\n${migrations.join("\n\n")}\n\n${extras}\n\n${catalog}\n\ncommit;\n\nselect count(*) as equipamentos_cadastrados from public.equipments;\n`,
 );
 
+writeFileSync(
+  "supabase-setup/atualizar_catalogo.sql",
+  `-- Para um banco JÁ instalado: acrescenta o que faltar. Pode rodar de novo.\nbegin;\n\n${catalog}\n\ncommit;\n`,
+);
+
 console.log(`${categories.length} categorias, ${inserts.length} equipamentos`);

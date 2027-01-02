@@ -1975,6 +1975,735 @@ Temperatura: +40 a +90 °C e +2 a +10 °C
 Peso: 205 kg
 
 Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/frilux/rf130.webp', true, '2026-12-02T16:52:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MPA-30', 'Multiprocessador de Alimentos 30 cm Copa Metal MPA-30', 'Preparação', 'Copa Metal', 'MPA-30', 'Novo', null, '35 x 58 x 63 cm', '127 ou 220 V • motor 1/2 cv • 250 kg/h', 'Multiprocessador de alimentos Copa Metal em aço inox, com balde de alumínio de 6 L e discos para fatiar, desfiar e ralar (7 discos opcionais).
+
+Tensão: 127 ou 220 V (opcional bivolt)
+Motor: 1/2 cv monofásico, 1750 rpm
+Consumo: 0,368 kW/h
+Dimensões (L x A x P): 350 x 580 x 630 mm
+Peso: 28 kg
+Produção: 250 kg/h
+Rotação do disco: 365 rpm
+Bocais: 125 mm e 48 mm', 'Garantia de fábrica', 0, '/assets/copametal/mpa30.webp', true, '2026-12-02T16:53:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPM-390', 'Cilindro Profissional 390 mm de Mesa Monofásico Copa Metal CPM-390', 'Padaria', 'Copa Metal', 'CPM-390', 'Novo', null, '77 x 51 x 81 cm', '127 ou 220 V • 1,5 cv monofásico • 7 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço carbono e pintura eletrostática.
+
+Tensão: 127 ou 220 V
+Motor: 1,5 cv monofásico
+Consumo: 1,10 kW/h
+Dimensões (L x A x P): 770 x 510 x 810 mm
+Peso: 87 kg
+Capacidade de massa: 7 kg
+Rotação do rolo: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-mesa.webp', true, '2026-12-02T16:54:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPT-390', 'Cilindro Profissional 390 mm de Mesa Trifásico Copa Metal CPT-390', 'Padaria', 'Copa Metal', 'CPT-390', 'Novo', null, '77 x 51 x 81 cm', '220 ou 380 V • 1,5 cv trifásico • 7 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço carbono e pintura eletrostática.
+
+Tensão: 220 ou 380 V
+Motor: 1,5 cv trifásico
+Consumo: 1,10 kW/h
+Dimensões (L x A x P): 770 x 510 x 810 mm
+Peso: 87 kg
+Capacidade de massa: 7 kg
+Rotação do rolo: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-mesa.webp', true, '2026-12-02T16:55:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPM-500', 'Cilindro Profissional 500 mm Monofásico Copa Metal CPM-500', 'Padaria', 'Copa Metal', 'CPM-500', 'Novo', null, '92 x 160 x 130 cm', '220 V • 2 x 1,5 cv monofásico • 15 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço carbono e pintura eletrostática.
+
+Tensão: 220 V
+Motor: 2 x 1,5 cv monofásico
+Consumo: 2,2 kW/h
+Dimensões (L x A x P): 920 x 1600 x 1300 mm
+Peso: 172 kg
+Capacidade de massa: 15 kg
+Rotação do rolo: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-pe.webp', true, '2026-12-02T16:56:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPT-500', 'Cilindro Profissional 500 mm Trifásico Copa Metal CPT-500', 'Padaria', 'Copa Metal', 'CPT-500', 'Novo', null, '92 x 160 x 130 cm', '220 ou 380 V • 2 x 1,5 cv trifásico • 15 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço carbono e pintura eletrostática.
+
+Tensão: 220 ou 380 V
+Motor: 2 x 1,5 cv trifásico
+Consumo: 2,2 kW/h
+Dimensões (L x A x P): 920 x 1600 x 1300 mm
+Peso: 172 kg
+Capacidade de massa: 15 kg
+Rotação do rolo: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-pe.webp', true, '2026-12-02T16:57:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPTS-600', 'Cilindro Profissional Super 600 Trifásico Copa Metal CPTS-600', 'Padaria', 'Copa Metal', 'CPTS-600', 'Novo', null, '103 x 182 x 142 cm', '220 ou 380 V • 2 x 2 cv • 40 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço carbono e pintura eletrostática.
+
+Tensão: 220 ou 380 V
+Motor: 2 x 2 cv
+Consumo: 2,9 kW/h
+Dimensões (L x A x P): 1030 x 1820 x 1420 mm
+Peso: 210 kg
+Capacidade de massa: 40 kg
+Rotação do rolo: 173 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-pe.webp', true, '2026-12-02T16:58:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CPTSI-600', 'Cilindro Profissional Super 600 Trifásico Estrutura Inox Copa Metal CPTSI-600', 'Padaria', 'Copa Metal', 'CPTSI-600', 'Novo', null, '103 x 182 x 142 cm', '220 ou 380 V • 2 x 2 cv trifásico • 40 kg', 'Cilindro profissional Copa Metal para panificação, com bica em inox, estrutura em aço inox e pintura eletrostática.
+
+Tensão: 220 ou 380 V
+Motor: 2 x 2 cv trifásico
+Consumo: 2,9 kW/h
+Dimensões (L x A x P): 1030 x 1820 x 1420 mm
+Peso: 210 kg
+Capacidade de massa: 40 kg
+Rotação do rolo: 173 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/cil-pe.webp', true, '2026-12-02T16:59:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CMP-300', 'Cilindro Comercial Micro 300 Pintado Copa Metal CMP-300', 'Padaria', 'Copa Metal', 'CMP-300', 'Novo', null, '57 x 45 x 50 cm', '127 ou 220 V • 1/2 cv monofásico • 1 kg', 'Cilindro Comercial Micro 300 Pintado Copa Metal, com rolo e bica em aço inox e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 570 x 450 x 500 mm
+Peso: 33 kg
+Capacidade de massa: 1 kg
+Rotação do rolo: 118 rpm', 'Garantia de fábrica', 0, '/assets/copametal/cmp300.webp', true, '2026-12-02T17:00:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CMI-200', 'Cilindro Micro 200 Pintado Copa Metal CMI-200', 'Padaria', 'Copa Metal', 'CMI-200', 'Novo', null, '42 x 35 x 36 cm', '127 ou 220 V • 1/4 cv monofásico • 0,3 kg', 'Cilindro Micro 200 Pintado Copa Metal, com rolo e bica em aço inox e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/4 cv monofásico
+Consumo: 0,18 kW/h
+Dimensões (L x A x P): 420 x 350 x 360 mm
+Peso: 25 kg
+Capacidade de massa: 0,3 kg
+Rotação do rolo: 118 rpm', 'Garantia de fábrica', 0, '/assets/copametal/cmi200.webp', true, '2026-12-02T17:01:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MS-300', 'Modeladora de Pães Super 300 Copa Metal MS-300', 'Padaria', 'Copa Metal', 'MS-300', 'Novo', null, '67 x 56 x 74 cm', '127 ou 220 V • motor 1/2 cv • pães até 500 g', 'Modeladora de pães Copa Metal, com rolo em aço inox, esteira de feltro e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 670 x 560 x 740 mm
+Peso: 67 kg
+Capacidade: pães até 500 g
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/ms.webp', true, '2026-12-02T17:02:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MS-400', 'Modeladora de Pães Super 400 Copa Metal MS-400', 'Padaria', 'Copa Metal', 'MS-400', 'Novo', null, '77 x 56 x 74 cm', '127 ou 220 V • motor 1/2 cv • pães até 700 g', 'Modeladora de pães Copa Metal, com rolo em aço inox, esteira de feltro e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 770 x 560 x 740 mm
+Peso: 85 kg
+Capacidade: pães até 700 g
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/ms.webp', true, '2026-12-02T17:03:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-BBI-12', 'Batedeira Planetária 12 Litros Copa Metal BBI-12', 'Padaria', 'Copa Metal', 'BBI-12', 'Novo', null, '37 x 55 x 73 cm', '127 ou 220 V • motor 1/2 cv • 12 L', 'Batedeira planetária Copa Metal com cuba inox de 12 L, raquete e gancho em alumínio e globo em inox.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 370 x 550 x 730 mm
+Peso: 44 kg
+Rotação do batedor: 80 a 230 rpm', 'Garantia de fábrica', 0, '/assets/copametal/bbi12.webp', true, '2026-12-02T17:04:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MRM-25-220V', 'Misturadora Rápida 25 kg 1 velocidade 220 V Monofásico Copa Metal MRM-25-220V', 'Padaria', 'Copa Metal', 'MRM-25-220V', 'Novo', null, '50 x 73 x 80 cm', '220 V • 3 cv monofásico • 25 kg', 'Misturadora rápida de massas Copa Metal, com balde em alumínio e estrutura em aço carbono.
+
+Tensão: 220 V
+Motor: 3 cv monofásico
+Consumo: 2,20 kW/h
+Dimensões (L x A x P): 500 x 730 x 800 mm
+Peso: 100 kg
+Capacidade de massa: 25 kg
+Velocidades: 1
+Rotação do batedor: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mist.webp', true, '2026-12-02T17:05:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MRT-25-220V', 'Misturadora Rápida 25 kg 1 velocidade 220 V Trifásico Copa Metal MRT-25-220V', 'Padaria', 'Copa Metal', 'MRT-25-220V', 'Novo', null, '50 x 73 x 80 cm', '220 V • 3 cv trifásico • 25 kg', 'Misturadora rápida de massas Copa Metal, com balde em alumínio e estrutura em aço carbono.
+
+Tensão: 220 V
+Motor: 3 cv trifásico
+Consumo: 2,20 kW/h
+Dimensões (L x A x P): 500 x 730 x 800 mm
+Peso: 100 kg
+Capacidade de massa: 25 kg
+Velocidades: 1
+Rotação do batedor: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mist.webp', true, '2026-12-02T17:06:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MRT-25-380V', 'Misturadora Rápida 25 kg 1 velocidade 380 V Trifásico Copa Metal MRT-25-380V', 'Padaria', 'Copa Metal', 'MRT-25-380V', 'Novo', null, '50 x 73 x 80 cm', '380 V • 3 cv trifásico • 25 kg', 'Misturadora rápida de massas Copa Metal, com balde em alumínio e estrutura em aço carbono.
+
+Tensão: 380 V
+Motor: 3 cv trifásico
+Consumo: 2,20 kW/h
+Dimensões (L x A x P): 500 x 730 x 800 mm
+Peso: 100 kg
+Capacidade de massa: 25 kg
+Velocidades: 1
+Rotação do batedor: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mist.webp', true, '2026-12-02T17:07:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MRT-25-380-3', 'Misturadora Rápida 25 kg 3 velocidades 220/380 V Trifásico Copa Metal MRT-25-380-3', 'Padaria', 'Copa Metal', 'MRT-25-380-3', 'Novo', null, '50 x 73 x 80 cm', '220/380 V • 3 cv trifásico • 25 kg', 'Misturadora rápida de massas Copa Metal, com balde em alumínio e estrutura em aço carbono.
+
+Tensão: 220/380 V
+Motor: 3 cv trifásico
+Consumo: 2,20 kW/h
+Dimensões (L x A x P): 500 x 730 x 800 mm
+Peso: 100 kg
+Capacidade de massa: 25 kg
+Velocidades: 3
+Rotação do batedor: 240 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mist.webp', true, '2026-12-02T17:08:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ASR-07', 'Amassadeira Semi-Rápida Basculante 7 kg Copa Metal ASR-07', 'Padaria', 'Copa Metal', 'ASR-07', 'Novo', null, '54 x 56 x 39 cm', '127 ou 220 V • motor 1/2 cv • 7 kg', 'Amassadeira semi-rápida basculante Copa Metal, com caçamba em aço inox e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 540 x 560 x 390 mm
+Peso: 33 kg
+Capacidade de massa: 7 kg
+Rotação dos batedores: 80 a 100 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/asr.webp', true, '2026-12-02T17:09:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ASR-15', 'Amassadeira Semi-Rápida Basculante 15 kg Copa Metal ASR-15', 'Padaria', 'Copa Metal', 'ASR-15', 'Novo', null, '54 x 61 x 39 cm', '127 ou 220 V • motor 1/2 cv • 15 kg', 'Amassadeira semi-rápida basculante Copa Metal, com caçamba em aço inox e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 540 x 610 x 390 mm
+Peso: 35 kg
+Capacidade de massa: 15 kg
+Rotação dos batedores: 80 a 100 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/asr.webp', true, '2026-12-02T17:10:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ASR-25', 'Amassadeira Semi-Rápida Basculante 25 kg Copa Metal ASR-25', 'Padaria', 'Copa Metal', 'ASR-25', 'Novo', null, '73 x 79 x 79 cm', '127 ou 220 V • motor 1/2 cv • 25 kg', 'Amassadeira semi-rápida basculante Copa Metal, com caçamba em aço inox e estrutura em aço carbono.
+
+Tensão: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo: 0,37 kW/h
+Dimensões (L x A x P): 730 x 790 x 790 mm
+Peso: 55 kg
+Capacidade de massa: 25 kg
+Rotação dos batedores: 80 a 100 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/asr.webp', true, '2026-12-02T17:11:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTG-5', 'Forno Turbo a Gás 5 Esteiras Copa Metal FTG-5', 'Cocção', 'Copa Metal', 'FTG-5', 'Novo', null, '94 x 149 x 131 cm', 'Gás • motor 127 ou 220 V • 125 pães', 'Forno turbo a gás Copa Metal para panificação, com porta em inox e vidro temperado.
+
+Tensão do motor: 127 ou 220 V
+Motor: 1/4 cv monofásico
+Consumo elétrico: 0,18 kW/h
+Consumo de gás: 1,00 kg/h
+Dimensões (L x A x P): 940 x 1490 x 1310 mm
+Peso: 100 kg
+Capacidade: 5 esteiras, 125 pães
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:12:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-5', 'Forno Turbo Elétrico 5 Esteiras Copa Metal FTE-5', 'Cocção', 'Copa Metal', 'FTE-5', 'Novo', null, '', '220 ou 380 V trifásico • 5 esteiras', 'Forno turbo elétrico Copa Metal para panificação. Confirme medidas e potência antes da compra.
+
+Tensão: 220 ou 380 V
+Motor: 1/4 cv trifásico
+Capacidade: 5 esteiras
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:13:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTG-8', 'Forno Turbo a Gás 8 Esteiras Copa Metal FTG-8', 'Cocção', 'Copa Metal', 'FTG-8', 'Novo', null, '95 x 194 x 132 cm', 'Gás • motor 127 ou 220 V • 200 pães', 'Forno turbo a gás Copa Metal para panificação, com porta em inox e vidro temperado.
+
+Tensão do motor: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo elétrico: 0,37 kW/h
+Consumo de gás: 1,40 kg/h
+Dimensões (L x A x P): 950 x 1940 x 1320 mm
+Peso: 112 kg
+Capacidade: 8 esteiras, 200 pães
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:14:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-8', 'Forno Turbo Elétrico 8 Esteiras Copa Metal FTE-8', 'Cocção', 'Copa Metal', 'FTE-8', 'Novo', null, '', '220 ou 380 V trifásico • 8 esteiras', 'Forno turbo elétrico Copa Metal para panificação. Confirme medidas e potência antes da compra.
+
+Tensão: 220 ou 380 V
+Motor: 1/2 cv trifásico
+Capacidade: 8 esteiras
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:15:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTG-10', 'Forno Turbo a Gás 10 Esteiras Copa Metal FTG-10', 'Cocção', 'Copa Metal', 'FTG-10', 'Novo', null, '95 x 194 x 132 cm', 'Gás • motor 127 ou 220 V • 250 pães', 'Forno turbo a gás Copa Metal para panificação, com porta em inox e vidro temperado.
+
+Tensão do motor: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo elétrico: 0,37 kW/h
+Consumo de gás: 1,80 kg/h
+Dimensões (L x A x P): 950 x 1940 x 1320 mm
+Peso: 114 kg
+Capacidade: 10 esteiras, 250 pães
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:16:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-10', 'Forno Turbo Elétrico 10 Esteiras Copa Metal FTE-10', 'Cocção', 'Copa Metal', 'FTE-10', 'Novo', null, '', '220 ou 380 V trifásico • 10 esteiras', 'Forno turbo elétrico Copa Metal para panificação. Confirme medidas e potência antes da compra.
+
+Tensão: 220 ou 380 V
+Motor: 1/2 cv trifásico
+Capacidade: 10 esteiras
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:17:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTG-12', 'Forno Turbo a Gás 12 Esteiras Copa Metal FTG-12', 'Cocção', 'Copa Metal', 'FTG-12', 'Novo', null, '95 x 194 x 132 cm', 'Gás • motor 127 ou 220 V • 300 pães', 'Forno turbo a gás Copa Metal para panificação, com porta em inox e vidro temperado.
+
+Tensão do motor: 127 ou 220 V
+Motor: 1/2 cv monofásico
+Consumo elétrico: 0,37 kW/h
+Consumo de gás: 2,20 kg/h
+Dimensões (L x A x P): 950 x 1940 x 1320 mm
+Peso: 116 kg
+Capacidade: 12 esteiras, 300 pães
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:18:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-12', 'Forno Turbo Elétrico 12 Esteiras Copa Metal FTE-12', 'Cocção', 'Copa Metal', 'FTE-12', 'Novo', null, '', '220 ou 380 V trifásico • 12 esteiras', 'Forno turbo elétrico Copa Metal para panificação. Confirme medidas e potência antes da compra.
+
+Tensão: 220 ou 380 V
+Motor: 1/2 cv trifásico
+Capacidade: 12 esteiras
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/turbo.webp', true, '2026-12-02T17:19:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ARMA-20', 'Armário de Pão para 20 Esteiras Copa Metal ARMA-20', 'Padaria', 'Copa Metal', 'ARMA-20', 'Novo', null, '64 x 195 x 75 cm', '20 esteiras • 500 pães', 'Armário de Pão para 20 Esteiras Copa Metal, em aço carbono e metalon, com pintura eletrostática.
+
+Dimensões (L x A x P): 640 x 1950 x 750 mm
+Peso: 55 kg
+Capacidade: 500 pães', 'Garantia de fábrica', 0, '/assets/copametal/arma.webp', true, '2026-12-02T17:20:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ESQU-020', 'Esqueleto de Armário de Pão para 20 Esteiras Copa Metal ESQU-020', 'Padaria', 'Copa Metal', 'ESQU-020', 'Novo', null, '64 x 195 x 75 cm', '20 esteiras • 500 pães', 'Esqueleto de Armário de Pão para 20 Esteiras Copa Metal, em metalon, com pintura eletrostática.
+
+Dimensões (L x A x P): 640 x 1950 x 750 mm
+Peso: 35 kg
+Capacidade: 500 pães', 'Garantia de fábrica', 0, '/assets/copametal/esqu.webp', true, '2026-12-02T17:21:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MTI-070', 'Mesa Tampo Inox 0,70 x 0,70 m Copa Metal MTI-070', 'Mobiliário Inox', 'Copa Metal', 'MTI-070', 'Novo', null, '70 x 81,3 x 70 cm', 'Tampo inox • até 150 kg', 'Mesa de trabalho Copa Metal com tampo em aço inox e estrutura em aço carbono ou inox.
+
+Dimensões (L x A x P): 700 x 813 x 700 mm
+Peso: 18 kg
+Capacidade de carga: 150 kg
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mesa.webp', true, '2026-12-02T17:22:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MTI-120', 'Mesa Tampo Inox 1,20 x 0,70 m Copa Metal MTI-120', 'Mobiliário Inox', 'Copa Metal', 'MTI-120', 'Novo', null, '120 x 81,3 x 70 cm', 'Tampo inox • até 140 kg', 'Mesa de trabalho Copa Metal com tampo em aço inox e estrutura em aço carbono ou inox.
+
+Dimensões (L x A x P): 1200 x 813 x 700 mm
+Peso: 21 kg
+Capacidade de carga: 140 kg
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mesa.webp', true, '2026-12-02T17:23:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MTI-150', 'Mesa Tampo Inox 1,50 x 0,70 m Copa Metal MTI-150', 'Mobiliário Inox', 'Copa Metal', 'MTI-150', 'Novo', null, '150 x 81,3 x 70 cm', 'Tampo inox • até 130 kg', 'Mesa de trabalho Copa Metal com tampo em aço inox e estrutura em aço carbono ou inox.
+
+Dimensões (L x A x P): 1500 x 813 x 700 mm
+Peso: 25 kg
+Capacidade de carga: 130 kg
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mesa.webp', true, '2026-12-02T17:24:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-MTI-180', 'Mesa Tampo Inox 1,80 x 0,70 m Copa Metal MTI-180', 'Mobiliário Inox', 'Copa Metal', 'MTI-180', 'Novo', null, '180 x 81,3 x 70 cm', 'Tampo inox • até 120 kg', 'Mesa de trabalho Copa Metal com tampo em aço inox e estrutura em aço carbono ou inox.
+
+Dimensões (L x A x P): 1800 x 813 x 700 mm
+Peso: 30 kg
+Capacidade de carga: 120 kg
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/mesa.webp', true, '2026-12-02T17:25:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-SD-60', 'Sanduicheira a Gás 60 sem Prensa Copa Metal SD-60', 'Cocção', 'Copa Metal', 'SD-60', 'Novo', null, '60 x 9 x 37 cm', 'Gás • 1 queimador(es) • sem prensa', 'Sanduicheira a gás Copa Metal, com estrutura em aço carbono e pintura eletrostática.
+
+Consumo de gás: 0,29 kg/h
+Dimensões (L x A x P): 600 x 90 x 370 mm
+Peso: 8 kg
+Queimadores: 1
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/sd60.webp', true, '2026-12-02T17:26:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-SDP-70', 'Sanduicheira a Gás 70 com Prensa Copa Metal SDP-70', 'Cocção', 'Copa Metal', 'SDP-70', 'Novo', null, '70 x 14 x 39 cm', 'Gás • 2 queimador(es) • com prensa', 'Sanduicheira a gás Copa Metal, com estrutura em aço carbono e pintura eletrostática.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 700 x 140 x 390 mm
+Peso: 9 kg
+Queimadores: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/sdp.webp', true, '2026-12-02T17:27:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-SDP-90', 'Sanduicheira a Gás 90 com Prensa Copa Metal SDP-90', 'Cocção', 'Copa Metal', 'SDP-90', 'Novo', null, '90 x 14 x 37 cm', 'Gás • 2 queimador(es) • com prensa', 'Sanduicheira a gás Copa Metal, com estrutura em aço carbono e pintura eletrostática.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 900 x 140 x 370 mm
+Peso: 10 kg
+Queimadores: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/sdp.webp', true, '2026-12-02T17:28:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-SD-100', 'Sanduicheira a Gás 1,00 m sem Prensa Copa Metal SD-100', 'Cocção', 'Copa Metal', 'SD-100', 'Novo', null, '100 x 9 x 38 cm', 'Gás • 2 queimador(es) • sem prensa', 'Sanduicheira a gás Copa Metal, com estrutura em aço carbono e pintura eletrostática.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 1000 x 90 x 380 mm
+Peso: 11 kg
+Queimadores: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/sd100.webp', true, '2026-12-02T17:29:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-SD-120', 'Sanduicheira a Gás 1,20 m sem Prensa Copa Metal SD-120', 'Cocção', 'Copa Metal', 'SD-120', 'Novo', null, '120 x 9 x 38 cm', 'Gás • 2 queimador(es) • sem prensa', 'Sanduicheira a gás Copa Metal, com estrutura em aço carbono e pintura eletrostática.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 1200 x 90 x 380 mm
+Peso: 10 kg
+Queimadores: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/sd100.webp', true, '2026-12-02T17:30:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-500-40-5', 'Chapeira a Gás 500 x 400 mm Sem Prensa Copa Metal CH-500-40-5', 'Cocção', 'Copa Metal', 'CH-500-40-5', 'Novo', null, '50 x 25 x 48 cm', 'Chapa 5 mm • 1 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,29 kg/h
+Dimensões (L x A x P): 500 x 250 x 480 mm
+Peso: 20 kg
+Queimadores: 1
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:31:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-700-40-5', 'Chapeira a Gás 700 x 400 mm Sem Prensa Copa Metal CH-700-40-5', 'Cocção', 'Copa Metal', 'CH-700-40-5', 'Novo', null, '70 x 25 x 48 cm', 'Chapa 5 mm • 2 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 700 x 250 x 480 mm
+Peso: 40 kg
+Queimadores: 2
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:32:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-700-50-5', 'Chapeira a Gás 700 x 500 mm Sem Prensa Copa Metal CH-700-50-5', 'Cocção', 'Copa Metal', 'CH-700-50-5', 'Novo', null, '70 x 25 x 48 cm', 'Chapa 5 mm • 2 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,58 kg/h
+Dimensões (L x A x P): 700 x 250 x 480 mm
+Peso: 42 kg
+Queimadores: 2
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:33:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-900-40-5', 'Chapeira a Gás 900 x 400 mm Sem Prensa Copa Metal CH-900-40-5', 'Cocção', 'Copa Metal', 'CH-900-40-5', 'Novo', null, '90 x 25 x 48 cm', 'Chapa 5 mm • 3 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,86 kg/h
+Dimensões (L x A x P): 900 x 250 x 480 mm
+Peso: 50 kg
+Queimadores: 3
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:34:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CHP-900-40-5', 'Chapeira a Gás 900 x 400 mm Com Prensa Copa Metal CHP-900-40-5', 'Cocção', 'Copa Metal', 'CHP-900-40-5', 'Novo', null, '90 x 25 x 48 cm', 'Chapa 5 mm • 3 queimador(es) • com prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,86 kg/h
+Dimensões (L x A x P): 900 x 250 x 480 mm
+Peso: 53 kg
+Queimadores: 3
+Prensa: inox
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:35:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-900-50-5', 'Chapeira a Gás 900 x 500 mm Sem Prensa Copa Metal CH-900-50-5', 'Cocção', 'Copa Metal', 'CH-900-50-5', 'Novo', null, '90 x 25 x 58 cm', 'Chapa 5 mm • 3 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 0,86 kg/h
+Dimensões (L x A x P): 900 x 250 x 580 mm
+Peso: 53 kg
+Queimadores: 3
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:36:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-1100-40-5', 'Chapeira a Gás 1100 x 400 mm Sem Prensa Copa Metal CH-1100-40-5', 'Cocção', 'Copa Metal', 'CH-1100-40-5', 'Novo', null, '110 x 25 x 48 cm', 'Chapa 5 mm • 4 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 1,16 kg/h
+Dimensões (L x A x P): 1100 x 250 x 480 mm
+Peso: 60 kg
+Queimadores: 4
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:37:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CHP-1100-40-5', 'Chapeira a Gás 1100 x 400 mm Com Prensa Copa Metal CHP-1100-40-5', 'Cocção', 'Copa Metal', 'CHP-1100-40-5', 'Novo', null, '110 x 25 x 48 cm', 'Chapa 5 mm • 4 queimador(es) • com prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 1,16 kg/h
+Dimensões (L x A x P): 1100 x 250 x 480 mm
+Peso: 63 kg
+Queimadores: 4
+Prensa: inox
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:38:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-CH-1100-50-5', 'Chapeira a Gás 1100 x 500 mm Sem Prensa Copa Metal CH-1100-50-5', 'Cocção', 'Copa Metal', 'CH-1100-50-5', 'Novo', null, '110 x 25 x 58 cm', 'Chapa 5 mm • 4 queimador(es) • sem prensa', 'Chapeira a gás Copa Metal com chapa de 5 mm e estrutura em aço carbono.
+
+Consumo de gás: 1,16 kg/h
+Dimensões (L x A x P): 1100 x 250 x 580 mm
+Peso: 63 kg
+Queimadores: 4
+Prensa: não possui
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/chapa.webp', true, '2026-12-02T17:39:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-70', 'Engenho para Cana 70 Manual Copa Metal ECI-70', 'Preparação', 'Copa Metal', 'ECI-70', 'Novo', null, '29 x 35 x 58 cm', 'manual • 70 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: manual
+Dimensões (L x A x P): 290 x 350 x 580 mm
+Peso: 12 kg
+Produção: 70 litros/h', 'Garantia de fábrica', 0, '/assets/copametal/eci70.webp', true, '2026-12-02T17:40:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-105', 'Engenho para Cana 105 sem Motor Copa Metal ECI-105', 'Preparação', 'Copa Metal', 'ECI-105', 'Novo', null, '43 x 64 x 81 cm', 'sem motor • 105 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: sem motor
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 50 kg
+Produção: 105 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/eci.webp', true, '2026-12-02T17:41:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-105-E', 'Engenho para Cana 105 com Motor Elétrico Copa Metal ECI-105', 'Preparação', 'Copa Metal', 'ECI-105', 'Novo', null, '43 x 64 x 81 cm', 'motor elétrico 1 cv • 105 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: motor elétrico 1 cv
+Tensão: 127 ou 220 V
+Consumo: 0,735 kW/h
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 70 kg
+Produção: 105 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/eci.webp', true, '2026-12-02T17:42:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-105-MG', 'Engenho para Cana 105 a Gasolina Copa Metal ECI-105-MG', 'Preparação', 'Copa Metal', 'ECI-105-MG', 'Novo', null, '43 x 64 x 81 cm', 'motor a gasolina 5,5 cv • 105 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: motor a gasolina 5,5 cv
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 71 kg
+Produção: 105 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/ecimg.webp', true, '2026-12-02T17:43:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-200', 'Engenho para Cana 200 sem Motor Copa Metal ECI-200', 'Preparação', 'Copa Metal', 'ECI-200', 'Novo', null, '43 x 64 x 81 cm', 'sem motor • 200 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: sem motor
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 53 kg
+Produção: 200 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/eci.webp', true, '2026-12-02T17:44:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-200-E', 'Engenho para Cana 200 com Motor Elétrico Copa Metal ECI-200', 'Preparação', 'Copa Metal', 'ECI-200', 'Novo', null, '43 x 64 x 81 cm', 'motor elétrico 1,5 cv • 200 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: motor elétrico 1,5 cv
+Tensão: 127 ou 220 V
+Consumo: 1,100 kW/h
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 71 kg
+Produção: 200 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/eci.webp', true, '2026-12-02T17:45:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-ECI-200-MG', 'Engenho para Cana 200 a Gasolina Copa Metal ECI-200-MG', 'Preparação', 'Copa Metal', 'ECI-200-MG', 'Novo', null, '43 x 64 x 81 cm', 'motor a gasolina 5,5 cv • 200 L/h', 'Engenho para caldo de cana Copa Metal, com bica, capa e rolos em aço inox e estrutura em aço carbono.
+
+Acionamento: motor a gasolina 5,5 cv
+Dimensões (L x A x P): 430 x 640 x 810 mm
+Peso: 71 kg
+Produção: 200 litros/h
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/ecimg.webp', true, '2026-12-02T17:46:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-GLI-140', 'Garapeira Luxo Inox 140 Copa Metal GLI-140', 'Preparação', 'Copa Metal', 'GLI-140', 'Novo', null, '36 x 50 x 72 cm', '127 ou 220 V • motor 1 cv • 140 L/h', 'Garapeira elétrica Copa Metal para caldo de cana, com moenda, bica e capa em aço inox.
+
+Tensão: 127 ou 220 V
+Motor: 1 cv monofásico
+Consumo: 0,74 kW/h
+Dimensões (L x A x P): 360 x 500 x 720 mm
+Peso: 53 kg
+Produção: 140 litros/h
+Rotação das moendas: 23 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/gli.webp', true, '2026-12-02T17:47:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-GLI-200', 'Garapeira Luxo Inox 200 Copa Metal GLI-200', 'Preparação', 'Copa Metal', 'GLI-200', 'Novo', null, '36 x 50 x 72 cm', '127 ou 220 V • motor 1,5 cv • 200 L/h', 'Garapeira elétrica Copa Metal para caldo de cana, com moenda, bica e capa em aço inox.
+
+Tensão: 127 ou 220 V
+Motor: 1,5 cv monofásico
+Consumo: 1,10 kW/h
+Dimensões (L x A x P): 360 x 500 x 720 mm
+Peso: 60 kg
+Produção: 200 litros/h
+Rotação das moendas: 28 rpm
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/gli.webp', true, '2026-12-02T17:48:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-45-G', 'Forno de Pizza a Gás 45 x 60 Copa Metal FP-45', 'Cocção', 'Copa Metal', 'FP-45', 'Novo', null, '53 x 41 x 82 cm', 'Gás • 4 pizzas grandes', 'Forno de pizza a gás Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Consumo de gás: 0,84 kg/h
+Queimadores: 3
+Peso: 35 kg
+Dimensões externas (L x A x P): 530 x 410 x 820 mm
+Capacidade: 4 pizzas grandes
+Lastros refratários: 1', 'Garantia de fábrica', 0, '/assets/copametal/pizzag.webp', true, '2026-12-02T17:49:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-45-E', 'Forno de Pizza Elétrico 45 x 60 Copa Metal FP-45', 'Cocção', 'Copa Metal', 'FP-45', 'Novo', null, '53 x 41 x 82 cm', '127 ou 220 V • 3000 W • 4 pizzas grandes', 'Forno de pizza elétrico Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Tensão: 127 ou 220 V
+Potência: 3000 W
+Consumo: 3,0 kW/h
+Resistências: 2
+Dimensões externas (L x A x P): 530 x 410 x 820 mm
+Capacidade: 4 pizzas grandes
+Lastros refratários: 1
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzae.webp', true, '2026-12-02T17:50:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-60-G', 'Forno de Pizza a Gás 60 x 80 Copa Metal FP-60', 'Cocção', 'Copa Metal', 'FP-60', 'Novo', null, '68 x 41 x 100 cm', 'Gás • 8 pizzas grandes', 'Forno de pizza a gás Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Consumo de gás: 1,2 kg/h
+Queimadores: 3
+Peso: 55 kg
+Dimensões externas (L x A x P): 680 x 410 x 1000 mm
+Capacidade: 8 pizzas grandes
+Lastros refratários: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzag.webp', true, '2026-12-02T17:51:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-60-E', 'Forno de Pizza Elétrico 60 x 80 Copa Metal FP-60', 'Cocção', 'Copa Metal', 'FP-60', 'Novo', null, '68 x 41 x 100 cm', '127 ou 220 V • 4000 W • 8 pizzas grandes', 'Forno de pizza elétrico Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Tensão: 127 ou 220 V
+Potência: 4000 W
+Consumo: 3,4 kW/h
+Resistências: 2
+Dimensões externas (L x A x P): 680 x 410 x 1000 mm
+Capacidade: 8 pizzas grandes
+Lastros refratários: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzae.webp', true, '2026-12-02T17:52:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-80-G', 'Forno de Pizza a Gás 80 x 60 Copa Metal FP-80', 'Cocção', 'Copa Metal', 'FP-80', 'Novo', null, '88 x 41 x 78 cm', 'Gás • 8 pizzas grandes', 'Forno de pizza a gás Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Consumo de gás: 1,5 kg/h
+Queimadores: 4
+Peso: 55 kg
+Dimensões externas (L x A x P): 880 x 410 x 780 mm
+Capacidade: 8 pizzas grandes
+Lastros refratários: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzag.webp', true, '2026-12-02T17:53:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-80-E', 'Forno de Pizza Elétrico 80 x 60 Copa Metal FP-80', 'Cocção', 'Copa Metal', 'FP-80', 'Novo', null, '88 x 41 x 78 cm', '127 ou 220 V • 4000 W • 8 pizzas grandes', 'Forno de pizza elétrico Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Tensão: 127 ou 220 V
+Potência: 4000 W
+Consumo: 4,0 kW/h
+Resistências: 2
+Dimensões externas (L x A x P): 880 x 410 x 780 mm
+Capacidade: 8 pizzas grandes
+Lastros refratários: 2
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzae.webp', true, '2026-12-02T17:54:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-PF-95-G', 'Forno de Pizza a Gás 95 x 95 Copa Metal PF-95', 'Cocção', 'Copa Metal', 'PF-95', 'Novo', null, '104 x 41 x 113 cm', 'Gás • 12 pizzas grandes', 'Forno de pizza a gás Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Consumo de gás: 2,08 kg/h
+Queimadores: 4
+Peso: 80 kg
+Dimensões externas (L x A x P): 1040 x 410 x 1130 mm
+Capacidade: 12 pizzas grandes
+Lastros refratários: 4
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzag.webp', true, '2026-12-02T17:55:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-PF-95-E', 'Forno de Pizza Elétrico 95 x 95 Copa Metal PF-95', 'Cocção', 'Copa Metal', 'PF-95', 'Novo', null, '104 x 41 x 113 cm', '127 ou 220 V • 7000 W • 12 pizzas grandes', 'Forno de pizza elétrico Copa Metal, com porta de vidro temperado e lastro de pedra refratária.
+
+Tensão: 127 ou 220 V
+Potência: 7000 W
+Consumo: 7,0 kW/h
+Resistências: 2
+Dimensões externas (L x A x P): 1040 x 410 x 1130 mm
+Capacidade: 12 pizzas grandes
+Lastros refratários: 4
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/pizzae.webp', true, '2026-12-02T17:56:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-2BSD', 'Fogão Industrial 2 Bocas 30 x 30 Copa Metal 2BSD', 'Cocção', 'Copa Metal', '2BSD', 'Novo', null, '73,5 x 80 x 45 cm', 'Gás • 2 bocas 30 x 30', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 735 x 800 x 450 mm
+Peso: 15 kg
+Válvula (não inclusa): 5 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog2.webp', true, '2026-12-02T17:57:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-2BG', 'Fogão Industrial 2 Bocas 40 x 40 Copa Metal 2BG', 'Cocção', 'Copa Metal', '2BG', 'Novo', null, '103,5 x 80 x 63,5 cm', 'Gás • 2 bocas 40 x 40', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 1035 x 800 x 635 mm
+Peso: 25 kg
+Válvula (não inclusa): 5 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog2.webp', true, '2026-12-02T17:58:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-3BSD', 'Fogão Industrial 3 Bocas 30 x 30 Copa Metal 3BSD', 'Cocção', 'Copa Metal', '3BSD', 'Novo', null, '109,5 x 80 x 45 cm', 'Gás • 3 bocas 30 x 30', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 1095 x 800 x 450 mm
+Peso: 21 kg
+Válvula (não inclusa): 5 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog3.webp', true, '2026-12-02T17:59:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-3BG', 'Fogão Industrial 3 Bocas 40 x 40 Copa Metal 3BG', 'Cocção', 'Copa Metal', '3BG', 'Novo', null, '150,5 x 80 x 63,5 cm', 'Gás • 3 bocas 40 x 40', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 1505 x 800 x 635 mm
+Peso: 35 kg
+Válvula (não inclusa): 5 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog3.webp', true, '2026-12-02T18:00:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-4BSD', 'Fogão Industrial 4 Bocas 30 x 30 Copa Metal 4BSD', 'Cocção', 'Copa Metal', '4BSD', 'Novo', null, '74 x 80 x 80 cm', 'Gás • 4 bocas 30 x 30', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 740 x 800 x 800 mm
+Peso: 25 kg
+Válvula (não inclusa): 7 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog4.webp', true, '2026-12-02T18:01:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-4BG', 'Fogão Industrial 4 Bocas 40 x 40 Copa Metal 4BG', 'Cocção', 'Copa Metal', '4BG', 'Novo', null, '103,5 x 80 x 113 cm', 'Gás • 4 bocas 40 x 40', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 1035 x 800 x 1130 mm
+Peso: 40 kg
+Válvula (não inclusa): 7 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog4.webp', true, '2026-12-02T18:02:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-6BSD', 'Fogão Industrial 6 Bocas 30 x 30 Copa Metal 6BSD', 'Cocção', 'Copa Metal', '6BSD', 'Novo', null, '81,5 x 80 x 109,5 cm', 'Gás • 6 bocas 30 x 30', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 815 x 800 x 1095 mm
+Peso: 40 kg
+Válvula (não inclusa): 7 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog6.webp', true, '2026-12-02T18:03:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-6BG', 'Fogão Industrial 6 Bocas 40 x 40 Copa Metal 6BG', 'Cocção', 'Copa Metal', '6BG', 'Novo', null, '150,5 x 80 x 111 cm', 'Gás • 6 bocas 40 x 40', 'Fogão industrial Copa Metal, com estrutura em aço inox ou carbono e grelhas em aço laminado ou ferro fundido. Acima de 6 bocas o fogão é modular.
+
+Dimensões (L x A x P): 1505 x 800 x 1110 mm
+Peso: 60 kg
+Válvula (não inclusa): 7 kg
+Acessórios opcionais: chapa, banho-maria, forno, queimador central, alta ou baixa pressão
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/fog6.webp', true, '2026-12-02T18:04:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-AV-FP', 'Forno Avulso Pequeno para Fogão 50 L Copa Metal FP', 'Cocção', 'Copa Metal', 'FP', 'Novo', null, '60 x 45 x 40 cm', '50 L • com cavalete', 'Forno Avulso Pequeno para Fogão Copa Metal, com porta em inox ou vidro, acompanha cavalete.
+
+Dimensões externas: 600 x 450 x 400 mm
+Dimensões internas: 490 x 350 x 300 mm
+Peso: 11 kg
+Volume: 50 L
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/favulso.webp', true, '2026-12-02T18:05:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-AV-FG', 'Forno Avulso Grande para Fogão 90 L Copa Metal FG', 'Cocção', 'Copa Metal', 'FG', 'Novo', null, '60 x 45 x 60 cm', '90 L • com cavalete', 'Forno Avulso Grande para Fogão Copa Metal, com porta em inox ou vidro, acompanha cavalete.
+
+Dimensões externas: 600 x 450 x 600 mm
+Dimensões internas: 490 x 350 x 550 mm
+Peso: 14 kg
+Volume: 90 L
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/favulso.webp', true, '2026-12-02T18:06:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-35', 'Fritador Pasteleiro a Gás 35 cm Copa Metal FP-35', 'Cocção', 'Copa Metal', 'FP-35', 'Novo', null, '35 x 87 x 48 cm', 'Gás • 1 queimador • 6 L', 'Fritador Pasteleiro a Gás 35 cm Copa Metal, com tacho esmaltado antiaderente e estrutura em aço carbono.
+
+Dimensões (L x A x P): 350 x 870 x 480 mm
+Peso: 8 kg
+Volume: 6 L', 'Garantia de fábrica', 0, '/assets/copametal/tacho-gas.webp', true, '2026-12-02T18:07:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FP-55', 'Fritador Pasteleiro a Gás 55 cm Copa Metal FP-55', 'Cocção', 'Copa Metal', 'FP-55', 'Novo', null, '55 x 95 x 66 cm', 'Gás • 1 queimador • 19 L', 'Fritador Pasteleiro a Gás 55 cm Copa Metal, com tacho esmaltado antiaderente e estrutura em aço carbono.
+
+Dimensões (L x A x P): 550 x 950 x 660 mm
+Peso: 10 kg
+Volume: 19 L
+
+Foto ilustrativa da linha.', 'Garantia de fábrica', 0, '/assets/copametal/tacho-gas.webp', true, '2026-12-02T18:08:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FPE-35', 'Fritador Pasteleiro Elétrico 35 cm Copa Metal FPE-35', 'Cocção', 'Copa Metal', 'FPE-35', 'Novo', null, '46 x 85 x 38 cm', '127/220 V • 2,5/3,0 kW • 6 L', 'Fritador Pasteleiro Elétrico 35 cm Copa Metal, com tacho esmaltado antiaderente e estrutura em aço carbono.
+
+Dimensões (L x A x P): 460 x 850 x 380 mm
+Peso: 9 kg
+Volume: 6 L', 'Garantia de fábrica', 0, '/assets/copametal/tacho-ele.webp', true, '2026-12-02T18:09:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-1A-127', 'Forno Elétrico 1 Assadeira 127 V Copa Metal FTE-1A', 'Cocção', 'Copa Metal', 'FTE-1A', 'Novo', null, '46,5 x 45 x 55 cm', '127 V • 0,65 kW • 48 L', 'Forno elétrico de bancada Copa Metal em aço inox com porta de vidro temperado.
+
+Tensão: 127 V
+Potência: 0,65 kW
+Dimensões (L x A x P): 465 x 450 x 550 mm
+Peso: 30 kg
+Volume: 48 L
+Temperatura máxima: 250 °C
+Assadeira: 1 de 355 x 400 mm', 'Garantia de fábrica', 0, '/assets/copametal/fte1a.webp', true, '2026-12-02T18:10:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-1A-220', 'Forno Elétrico 1 Assadeira 220 V Copa Metal FTE-1A', 'Cocção', 'Copa Metal', 'FTE-1A', 'Novo', null, '46,5 x 45 x 55 cm', '220 V • 1,0 kW • 48 L', 'Forno elétrico de bancada Copa Metal em aço inox com porta de vidro temperado.
+
+Tensão: 220 V
+Potência: 1,0 kW
+Dimensões (L x A x P): 465 x 450 x 550 mm
+Peso: 30 kg
+Volume: 48 L
+Temperatura máxima: 250 °C
+Assadeira: 1 de 355 x 400 mm', 'Garantia de fábrica', 0, '/assets/copametal/fte1a.webp', true, '2026-12-02T18:11:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTE-4A', 'Forno Turbo Elétrico 4 Assadeiras Copa Metal FTE-4A', 'Cocção', 'Copa Metal', 'FTE-4A', 'Novo', null, '65 x 51 x 49 cm', '220 V • 3 kW • 70 L', 'Forno Turbo Elétrico 4 Assadeiras Copa Metal em aço inox com porta de vidro temperado.
+
+Tensão: 220 V
+Potência: 3,0 kW
+Dimensões (L x A x P): 650 x 510 x 490 mm
+Peso: 33 kg
+Volume: 70 L
+Temperatura máxima: 250 °C
+Assadeiras: 4 de 350 x 350 mm', 'Garantia de fábrica', 0, '/assets/copametal/fte4a.webp', true, '2026-12-02T18:12:00.000Z') on conflict (sku) do nothing;
+insert into public.equipments (sku, name, category, brand, model, condition, tag, dimensions, spec, description, warranty, stock, image_url, active, created_at) values ('CM-FTEV-4A', 'Forno Turbo Elétrico com Vapor 4 Assadeiras Copa Metal FTEV-4A', 'Cocção', 'Copa Metal', 'FTEV-4A', 'Novo', null, '65 x 51 x 49 cm', '220 V • 3 kW • 70 L', 'Forno Turbo Elétrico com Vapor 4 Assadeiras Copa Metal em aço inox com porta de vidro temperado.
+
+Tensão: 220 V
+Potência: 3,0 kW
+Dimensões (L x A x P): 650 x 510 x 490 mm
+Peso: 33 kg
+Volume: 70 L
+Temperatura máxima: 230 °C
+Assadeiras: 4 de 350 x 350 mm', 'Garantia de fábrica', 0, '/assets/copametal/ftev4a.webp', true, '2026-12-02T18:13:00.000Z') on conflict (sku) do nothing;
 
 commit;
 

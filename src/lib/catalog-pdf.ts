@@ -20,6 +20,11 @@ export const ATTACHED_SUPRITECS_CATALOG = {
   href: "/assets/aistudio/SUPRITECS_CAT_LOGO_2025__1__cd620a52.pdf",
 };
 
+export const ATTACHED_COPAMETAL_CATALOG = {
+  id: "copametal" as const,
+  label: "Catálogo Copa Metal",
+};
+
 export const ATTACHED_FRILUX_CATALOG = {
   id: "frilux-2023" as const,
   label: "Catálogo Frilux 2023",

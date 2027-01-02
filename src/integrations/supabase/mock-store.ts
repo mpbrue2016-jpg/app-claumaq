@@ -3,6 +3,7 @@ import type { Database } from "./types";
 import { REFRIRANGEL_CATALOG_PRODUCTS } from "@/lib/refrirangel-catalog-seed";
 import { RHINO_CATALOG_PRODUCTS } from "@/lib/rhino-catalog-seed";
 import { SUPRITECS_CATALOG_PRODUCTS } from "@/lib/supritecs-catalog-seed";
+import { COPAMETAL_CATALOG_PRODUCTS } from "@/lib/copametal-catalog-seed";
 import { FRILUX_CATALOG_PRODUCTS } from "@/lib/frilux-catalog-seed";
 import { UPX_CATALOG_PRODUCTS } from "@/lib/upx-catalog-seed";
 
@@ -237,6 +238,7 @@ function createInitialState(): MockStoreState {
           ...SUPRITECS_CATALOG_PRODUCTS,
           ...UPX_CATALOG_PRODUCTS,
           ...FRILUX_CATALOG_PRODUCTS,
+          ...COPAMETAL_CATALOG_PRODUCTS,
         ].map((item, idx) => ({
           id: `eq-seed-${item.sku.toLowerCase()}`,
           sku: item.sku,
