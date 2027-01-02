@@ -1,3 +1,4 @@
+import { subcategoryOf } from "@/lib/subcategories";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -28,6 +29,7 @@ const schema = z.object({
   name: z.string().trim().min(2, "Nome obrigatório").max(150),
   sku: z.string().trim().min(2, "SKU obrigatório").max(40),
   category: z.string().min(1, "Escolha ou crie uma categoria"),
+  subcategory: z.string().trim().max(60),
   brand: z.string().trim().max(60),
   model: z.string().trim().max(60),
   condition: z.string().min(1),
@@ -100,6 +102,7 @@ function EquipmentsPage() {
         sku: e.sku,
         name: e.name,
         category: e.category,
+        subcategory: e.subcategory ?? "",
         brand: e.brand,
         model: e.model,
         condition: e.condition,
@@ -180,6 +183,12 @@ function EquipmentsPage() {
           <Fld c="col-span-2" l="Nome do equipamento *" n="name" d={source?.name} />
           <Fld l="Código interno (SKU) *" n="sku" d={source?.sku} />
           <CategoryField current={source?.category} names={names} />
+          <Fld
+            c="col-span-2"
+            l="Subcategoria (em branco = automática pelo nome)"
+            n="subcategory"
+            d={ed?.subcategory ?? ""}
+          />
           <Fld l="Marca" n="brand" d={source?.brand} />
           <Fld l="Modelo" n="model" d={source?.model} />
           <Sel l="Condição *" n="condition" d={source?.condition} o={CONDITIONS} />
@@ -236,7 +245,10 @@ function EquipmentsPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3">{e.category}</td>
+                  <td className="px-4 py-3">
+                    {e.category}
+                    <span className="block text-xs text-muted-foreground">{subcategoryOf(e)}</span>
+                  </td>
                   <td className="px-4 py-3">{e.stock}</td>
                   <td className="px-4 py-3">
                     <Switch

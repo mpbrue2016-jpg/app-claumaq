@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { RHINO_SITE_CATEGORIES } from "../src/lib/rhino-catalog-seed";
 import { SEEDED_CATALOG_PRODUCTS, toCatalogEquipmentRow } from "../src/lib/rhino-catalog-sync";
 
+import { subcategoryOf } from "../src/lib/subcategories";
+
 const q = (v: string | number | boolean | null) =>
   v === null ? "null" : typeof v === "string" ? `'${v.replace(/'/g, "''")}'` : String(v);
 
@@ -49,6 +51,7 @@ const columns = [
   "sku",
   "name",
   "category",
+  "subcategory",
   "brand",
   "model",
   "condition",
@@ -72,7 +75,7 @@ const categories = [
 ];
 
 const inserts = SEEDED_CATALOG_PRODUCTS.map((item, i) => {
-  const row = toCatalogEquipmentRow(item, i);
+  const row = { ...toCatalogEquipmentRow(item, i), subcategory: subcategoryOf(item) };
   return `insert into public.equipments (${columns.join(", ")}) values (${columns
     .map((c) => q(row[c]))
     .join(", ")}) on conflict (sku) do nothing;`;
@@ -85,12 +88,36 @@ begin
   end if;
 end $$;`;
 
+// Equipamentos iniciais criados pela migration 0000
+const initial: Array<[string, string, string]> = [
+  ["CLM-FC10", "Cocção", "Forno Combinado"],
+  ["CLM-FF300", "Preparação", "Fatiador de Frios"],
+  ["CLM-BP20", "Padaria", "Batedeira Planetária"],
+  ["CLM-GC04", "Refrigeração", "Geladeira Comercial"],
+  ["CLM-FI02", "Cocção", "Fritadeira Industrial"],
+  ["CLM-MI190", "Mobiliário Inox", "Mesa Bancada"],
+  ["CLM-GRCS3P", "Refrigeração", "Refrigerador Inox"],
+];
+const existingRows = [
+  ...initial.map(([sku, category, name]) => ({ sku, category, name })),
+  ...SEEDED_CATALOG_PRODUCTS.map((p) => ({
+    sku: p.sku.toUpperCase(),
+    category: p.category,
+    name: p.name,
+  })),
+];
+
 const catalog = [
+  "alter table public.equipments add column if not exists subcategory text not null default '';",
   ...categories.map(
     (c) =>
       `insert into public.equipment_categories (name) values (${q(c)}) on conflict (name) do nothing;`,
   ),
   ...inserts,
+  ...existingRows.map(
+    (r) =>
+      `update public.equipments set subcategory = ${q(subcategoryOf(r))} where sku = ${q(r.sku)} and subcategory = '';`,
+  ),
 ].join("\n");
 
 writeFileSync(

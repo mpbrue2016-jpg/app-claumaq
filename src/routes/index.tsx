@@ -17,14 +17,15 @@ import { publicEquipmentsQuery, type Equipment } from "@/lib/equipments";
 import { companyWhatsappLink } from "@/lib/claumaq";
 import { categoriesQuery } from "@/lib/categories";
 import { activeBannersQuery } from "@/lib/banners";
+import { OTHER_SUBCATEGORY, subcategoriesFor, subcategoryOf } from "@/lib/subcategories";
 import { BannerCarousel } from "@/components/claumaq/BannerCarousel";
 
-type Search = { q?: string; cat?: string; cond?: string; brand?: string };
+type Search = { q?: string; cat?: string; sub?: string; cond?: string; brand?: string };
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): Search => {
     const out: Search = {};
-    for (const k of ["q", "cat", "cond", "brand"] as const) {
+    for (const k of ["q", "cat", "sub", "cond", "brand"] as const) {
       const v = s[k];
       if (typeof v === "string" && v) out[k] = v;
     }
@@ -72,7 +73,7 @@ function Catalog() {
       search: (prev) => {
         const next: Record<string, string | undefined> = { ...prev, ...patch };
         const out: Search = {};
-        for (const k of ["q", "cat", "cond", "brand"] as const) {
+        for (const k of ["q", "cat", "sub", "cond", "brand"] as const) {
           const v = next[k];
           if (v) out[k] = v;
         }
@@ -86,11 +87,24 @@ function Catalog() {
     const q = search.q?.toLowerCase();
     if (q && !`${e.name} ${e.brand} ${e.model} ${e.sku}`.toLowerCase().includes(q)) return false;
     if (search.cat && e.category !== search.cat) return false;
+    if (search.sub && subcategoryOf(e) !== search.sub) return false;
     if (search.cond && e.condition !== search.cond) return false;
     if (search.brand && e.brand !== search.brand) return false;
     return true;
   });
   const featured = data.filter((e) => e.tag);
+  const subcategories = useMemo(() => {
+    if (!search.cat) return [];
+    const counts = new Map<string, number>();
+    for (const e of data) {
+      if (e.category !== search.cat) continue;
+      const name = subcategoryOf(e);
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    const order = [...subcategoriesFor(search.cat), OTHER_SUBCATEGORY];
+    const rank = (name: string) => (order.includes(name) ? order.indexOf(name) : order.length);
+    return [...counts].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+  }, [data, search.cat]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -112,7 +126,7 @@ function Catalog() {
           {[undefined, ...categories.map((c) => c.name)].map((c) => (
             <button
               key={c ?? "all"}
-              onClick={() => set({ cat: c })}
+              onClick={() => set({ cat: c, sub: undefined })}
               className={`shrink-0 border-b-2 px-4 py-3 text-sm font-bold transition-colors ${search.cat === c ? "border-gold text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}
             >
               {c ?? "Todos os Equipamentos"}
@@ -120,6 +134,24 @@ function Catalog() {
           ))}
         </div>
       </nav>
+
+      {subcategories.length > 0 && (
+        <nav aria-label="Subcategorias" className="border-b border-border bg-muted/40">
+          <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 py-3 md:px-6">
+            {[undefined, ...subcategories.map(([name]) => name)].map((name) => (
+              <button
+                key={name ?? "all"}
+                onClick={() => set({ sub: name })}
+                aria-pressed={search.sub === name}
+                className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${search.sub === name ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-primary"}`}
+              >
+                {name ?? "Todas"}
+                {name && ` (${subcategories.find(([n]) => n === name)?.[1]})`}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
 
       <BannerCarousel banners={banners} />
 
@@ -183,7 +215,7 @@ function Catalog() {
             <FilterSelect
               label="Categoria"
               value={search.cat}
-              onChange={(v) => set({ cat: v })}
+              onChange={(v) => set({ cat: v, sub: undefined })}
               options={categories.map((c) => c.name)}
               all="Todas as categorias"
             />
@@ -334,7 +366,10 @@ function EquipmentCard({ e, onQuote }: { e: Equipment; onQuote: () => void }) {
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <p className="font-mono text-xs text-muted-foreground">
-          SKU {e.sku} • <span className="font-sans font-bold text-primary/80">{e.category}</span>
+          SKU {e.sku} •{" "}
+          <span className="font-sans font-bold text-primary/80">
+            {e.category} › {subcategoryOf(e)}
+          </span>
         </p>
         <Link
           to="/equipamento/$sku"

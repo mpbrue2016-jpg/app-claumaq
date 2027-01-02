@@ -80,6 +80,7 @@ export type Database = {
           sku: string;
           spec: string;
           stock: number;
+          subcategory?: string;
           tag: string | null;
           warranty: string | null;
         };
@@ -99,6 +100,7 @@ export type Database = {
           sku: string;
           spec?: string;
           stock?: number;
+          subcategory?: string;
           tag?: string | null;
           warranty?: string | null;
         };
@@ -117,6 +119,7 @@ export type Database = {
           sku?: string;
           spec?: string;
           stock?: number;
+          subcategory?: string;
           tag?: string | null;
           warranty?: string | null;
         };

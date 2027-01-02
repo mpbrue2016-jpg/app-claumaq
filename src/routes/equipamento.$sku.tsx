@@ -1,3 +1,4 @@
+import { subcategoryOf } from "@/lib/subcategories";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -141,6 +142,7 @@ function EquipmentPage() {
           <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
               ["Categoria", e.category],
+              ["Subcategoria", subcategoryOf(e)],
               ["Marca / Modelo", `${e.brand} • ${e.model}`],
               ["Dimensões (L x P x A)", e.dimensions],
               ["Especificação", e.spec],
