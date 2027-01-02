@@ -68,6 +68,21 @@ export const createSellerAccount = createServerFn({ method: "POST" })
       throw new Error("Não foi possível cadastrar o vendedor. Revise os dados e tente novamente.");
     }
 
+    // O banco só dá papel automático à primeira conta; o vendedor recebe o dele aqui.
+    const { data: existing } = await supabaseAdmin
+      .from("user_roles")
+      .select("user_id")
+      .eq("user_id", created.user.id);
+    if (!existing?.length) {
+      const { error: insertError } = await supabaseAdmin
+        .from("user_roles")
+        .insert({ user_id: created.user.id, role: "seller" });
+      if (insertError) {
+        await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+        throw new Error("Não foi possível liberar o acesso do vendedor. Tente novamente.");
+      }
+    }
+
     return {
       id: created.user.id,
       name: data.name,

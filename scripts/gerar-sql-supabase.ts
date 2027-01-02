@@ -30,12 +30,20 @@ create policy "Staff delete categories" on public.equipment_categories for delet
 insert into storage.buckets (id, name, public) values
   ('equipment-photos', 'equipment-photos', false),
   ('invoices', 'invoices', false)
-on conflict (id) do nothing;`;
+on conflict (id) do nothing;
 
-writeFileSync(
-  "supabase-setup/01_estrutura.sql",
-  `-- Rodar UMA vez, em um projeto Supabase novo e vazio.\nbegin;\n\n${migrations.join("\n\n")}\n\n${extras}\n\ncommit;\n`,
-);
+-- >>> segurança: só a PRIMEIRA conta vira gestor; cadastros seguintes não ganham acesso sozinhos
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, email)
+  values (new.id, coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)), new.email);
+  if not exists (select 1 from public.user_roles) then
+    insert into public.user_roles (user_id, role) values (new.id, 'admin');
+  end if;
+  return new;
+end $$;`;
 
 const columns = [
   "sku",
@@ -70,14 +78,24 @@ const inserts = SEEDED_CATALOG_PRODUCTS.map((item, i) => {
     .join(", ")}) on conflict (sku) do nothing;`;
 });
 
+const guard = `do $$
+begin
+  if exists (select 1 from information_schema.tables where table_schema = 'public') then
+    raise exception 'PARADO: este banco já tem tabelas. Nada foi alterado.';
+  end if;
+end $$;`;
+
+const catalog = [
+  ...categories.map(
+    (c) =>
+      `insert into public.equipment_categories (name) values (${q(c)}) on conflict (name) do nothing;`,
+  ),
+  ...inserts,
+].join("\n");
+
 writeFileSync(
-  "supabase-setup/02_catalogo.sql",
-  `-- Categorias e equipamentos, um por linha. Pode rodar de novo: não duplica.\n-- Gerado por scripts/gerar-sql-supabase.ts\nbegin;\n\n${categories
-    .map(
-      (c) =>
-        `insert into public.equipment_categories (name) values (${q(c)}) on conflict (name) do nothing;`,
-    )
-    .join("\n")}\n\n${inserts.join("\n")}\n\ncommit;\n`,
+  "supabase-setup/instalar_claumaq.sql",
+  `-- Cole TUDO no SQL Editor de um projeto Supabase vazio e clique em Run (uma vez).\n-- Gerado por scripts/gerar-sql-supabase.ts\nbegin;\n\n${guard}\n\n${migrations.join("\n\n")}\n\n${extras}\n\n${catalog}\n\ncommit;\n\nselect count(*) as equipamentos_cadastrados from public.equipments;\n`,
 );
 
 console.log(`${categories.length} categorias, ${inserts.length} equipamentos`);
